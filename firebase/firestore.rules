@@ -1,0 +1,82 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isActive() {
+      return isSignedIn() && request.auth.token.status == 'active';
+    }
+
+    function isAdmin() {
+      return isActive() && request.auth.token.role == 'admin';
+    }
+
+    function isAuthority() {
+      return isActive() && request.auth.token.role == 'authority';
+    }
+
+    function isConsumer() {
+      return isActive() && request.auth.token.role == 'consumer';
+    }
+
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isAssignedToDevice(deviceId) {
+      return isConsumer() && deviceId in getUserData().assignedDevices;
+    }
+
+    // users/{uid}
+    match /users/{uid} {
+      allow read: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow write: if false; // Only Backend Admin SDK can modify roles/statuses
+    }
+
+    // consumerRegistrationRequests/{uid}
+    match /consumerRegistrationRequests/{uid} {
+      allow create: if isSignedIn() && request.auth.uid == uid && request.resource.data.status == 'pending';
+      allow read: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow update, delete: if false; // Admin approves via Backend API
+    }
+
+    // devices/{deviceId}
+    match /devices/{deviceId} {
+      allow read: if isAdmin() || isAuthority() || isAssignedToDevice(deviceId);
+      allow write: if false;
+    }
+
+    // sensorReadings/{readingId}
+    match /sensorReadings/{readingId} {
+      allow read: if isAdmin() || isAuthority() || isAssignedToDevice(resource.data.deviceId);
+      allow write: if false;
+    }
+
+    // alerts/{alertId}
+    match /alerts/{alertId} {
+      allow read: if isAdmin() || isAuthority() || isAssignedToDevice(resource.data.deviceId);
+      allow write: if false;
+    }
+
+    // platformSettings/{docId}
+    match /platformSettings/{docId} {
+      allow read: if isActive();
+      allow write: if false;
+    }
+
+    // telegramLinkTokens/{tokenHash}
+    match /telegramLinkTokens/{tokenHash} {
+      allow read, write: if false; // Strictly Backend Admin SDK only
+    }
+
+    // auditLogs/{logId}
+    match /auditLogs/{logId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+  }
+}

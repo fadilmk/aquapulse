@@ -1,0 +1,652 @@
+MASTER PROJECT PROMPT — AQUAPULSE
+
+Build a Professional IoT Water Quality Monitoring Platform from Scratch
+
+Act as a senior full-stack engineer, IoT architect, UI/UX designer, Firebase specialist, and security engineer.
+
+I want to build AquaPulse, a professional, responsive, real-time IoT water quality monitoring platform, completely from scratch.
+
+Do not treat this as a simple student dashboard. Design and engineer it as a scalable product that could eventually be deployed for environmental monitoring authorities, research institutions, and communities.
+
+I will use an AI coding agent such as Cline inside VS Code. You must guide implementation step by step, provide precise coding instructions, inspect existing files before modifying them, and verify every major feature.
+
+---
+
+1. PROJECT OVERVIEW
+
+Project name: AquaPulse
+Category: IoT + Environmental Monitoring + Web Platform
+Primary objective: Monitor river and other waterbody quality using distributed IoT monitoring stations.
+
+The system should collect water-quality readings from ESP32-based devices and display them through a modern web dashboard.
+
+The platform should support:
+
+- Real-time monitoring.
+- Historical sensor data.
+- Interactive geographical maps.
+- Water Quality Index (WQI) visualization.
+- Multiple monitoring stations.
+- Role-based access.
+- Consumer registration and approval.
+- Administrator and authority management.
+- Alerts and notifications.
+- Future integration with Telegram.
+
+Build the website first with a reliable architecture. Do not allow Telegram integration problems to block the core website.
+
+2. TECHNOLOGY STACK
+
+Use the following preferred stack:
+
+Frontend
+
+- React
+- Vite
+- JavaScript (prefer JavaScript over TypeScript unless there is a strong reason)
+- Tailwind CSS
+- Lucide React icons
+- React Router
+- Chart.js or Recharts
+- Leaflet with OpenStreetMap
+- Responsive design for desktop, tablet, and mobile.
+
+Backend and database
+
+- Firebase Authentication
+- Cloud Firestore
+- Firebase Admin SDK
+- Node.js
+- Express.js
+- Firebase Security Rules.
+
+Deployment
+
+- Vercel for frontend.
+- A suitable secure Node.js hosting provider for backend services.
+- Firebase for authentication and database.
+
+Use environment variables correctly. Never expose Firebase Admin credentials, private keys, Telegram tokens, or other server secrets in frontend code.
+
+Avoid unnecessary dependencies and paid services. Prefer free tiers and open-source solutions wherever practical.
+
+3. USER ROLES AND PERMISSIONS
+
+Implement three roles with strict authorization.
+
+Administrator
+
+The administrator has complete control over the platform.
+
+Permissions:
+
+- View all monitoring stations.
+- Add, edit, and delete stations.
+- Set station GPS locations using an interactive map.
+- View all sensor readings and historical data.
+- Manage water authorities.
+- Create authority accounts.
+- Approve or reject consumer registration requests.
+- Assign monitoring stations to consumers.
+- Revoke user access.
+- Configure thresholds and alerts.
+- Manage platform settings.
+- View audit logs.
+
+There must be no public administrator registration.
+
+The initial administrator must be provisioned through a secure server-side bootstrap process.
+
+Water Authority
+
+Authorities are created and invited by administrators only.
+
+Permissions:
+
+- View all active monitoring stations across the network.
+- View real-time sensor readings.
+- View historical data and charts.
+- View geographical monitoring maps.
+- View WQI information.
+- Access relevant reports.
+
+Restrictions:
+
+- Cannot create administrators.
+- Cannot create other authority accounts.
+- Cannot approve consumers.
+- Cannot change global platform settings.
+- Cannot delete monitoring stations.
+
+Authority accounts must never be self-registered through Telegram or public registration forms.
+
+Consumer
+
+Consumers must register through the designated registration process and wait for administrator approval.
+
+Registration information:
+
+- Full name.
+- Email.
+- Phone number.
+- Organisation (optional).
+- Location (optional).
+- Consent.
+
+After administrator approval:
+
+- Consumer receives secure account activation instructions.
+- Consumer can log in.
+- Consumer sees only the monitoring stations explicitly assigned to them.
+- Consumer can view sensor readings and relevant historical data.
+- Consumer can receive relevant alerts.
+
+Pending, rejected, revoked, and disabled accounts must not access protected monitoring data.
+
+4. MAIN WEBSITE STRUCTURE
+
+Build the following pages.
+
+Public landing page
+
+Create a polished professional landing page containing:
+
+- Modern AquaPulse branding.
+- Hero section with an environmental monitoring theme.
+- Clear project introduction.
+- Key platform capabilities.
+- How the monitoring system works.
+- Sensor parameters.
+- Interactive or illustrative map preview.
+- Environmental impact and SDG connection.
+- Login entry point.
+- Contact and footer sections.
+
+The landing page must look like a real technology product, not a college assignment.
+
+Authentication
+
+- Login.
+- Secure logout.
+- Password reset.
+- Account activation.
+- Role-based redirection.
+- Protected routes.
+- Authentication state persistence.
+
+Do not provide public signup for administrator or authority roles.
+
+Administrator dashboard
+
+Include:
+
+- Total stations.
+- Active stations.
+- Offline stations.
+- Total consumers.
+- Total authorities.
+- Pending registrations.
+- Latest water quality readings.
+- Network-wide map.
+- Recent activity.
+- Alerts and notifications.
+
+Authority dashboard
+
+Include:
+
+- Network-wide monitoring overview.
+- Station map.
+- Latest readings.
+- Historical charts.
+- WQI overview.
+- Reports.
+
+Consumer dashboard
+
+Include:
+
+- Assigned stations only.
+- Latest sensor readings.
+- Station status.
+- Historical charts.
+- Water quality information.
+- Relevant alerts.
+
+Station management
+
+Administrator should be able to:
+
+- Add stations.
+- Edit station details.
+- Set station coordinates by clicking on the map.
+- Assign unique station IDs.
+- Set station status.
+- View station history.
+- Assign consumers.
+
+Suggested station fields:
+
+- deviceId
+- nickname
+- waterbodyName
+- description
+- latitude
+- longitude
+- status
+- mode (DEMO or LIVE)
+- createdAt
+- updatedAt
+- lastSeen
+- latestReadings
+
+Interactive monitoring map
+
+Use Leaflet and OpenStreetMap.
+
+Requirements:
+
+- Display all stations according to user permissions.
+- Show station markers.
+- Use different marker states for active and offline stations.
+- Clicking a marker opens station details.
+- Show latest readings.
+- Support parameter-specific visualization.
+- Provide filters.
+- Show station information without overcrowding the map.
+
+Do not create misleading geographical heatmaps from imaginary sensor readings.
+
+5. WATER QUALITY MONITORING
+
+The system should support four primary parameters:
+
+1. pH
+2. Turbidity (NTU)
+3. Total Dissolved Solids (TDS, mg/L)
+4. Electrical Conductivity (EC, µS/cm)
+
+Display:
+
+- Latest reading.
+- Previous reading.
+- Historical trend.
+- Timestamp.
+- Units.
+- Sensor status.
+- Configured threshold.
+- Warning or critical status.
+
+Handle missing, invalid, stale, and offline readings correctly.
+
+Water Quality Index
+
+Create a modular WQI calculation service.
+
+Initial proposed weighting:
+
+- pH: 30%
+- Turbidity: 30%
+- TDS: 20%
+- EC: 20%
+
+Use a transparent, documented scoring formula.
+
+Important:
+
+- Do not falsely present this proposed formula as an official government or scientific WQI standard.
+- Clearly label it experimental until its calculation method and thresholds are validated.
+- Keep the calculation configurable.
+- Show the individual parameter contributions.
+- Explain how the final score is calculated.
+- Never calculate a reliable WQI if required inputs are missing or invalid.
+
+Proposed display categories:
+
+- Excellent: 80–100
+- Good: 60–79
+- Fair: 40–59
+- Poor: below 40
+
+These are provisional application categories, not automatically official standards.
+
+6. IOT DEVICE DATA PIPELINE
+
+ESP32 devices will submit readings to the backend.
+
+Proposed API:
+
+POST /api/v1/telemetry
+
+Example payload:
+
+{
+"deviceId": "AP-WAY-001",
+"ph": 7.2,
+"turbidity": 3.5,
+"tds": 180,
+"ec": 320,
+"timestamp": "2026-12-04T10:30:00Z",
+"firmwareVersion": "1.0.0"
+}
+
+Requirements:
+
+- Device authentication.
+- Input validation.
+- Sensor range validation.
+- Timestamp validation.
+- Rate limiting.
+- Duplicate submission protection.
+- Firestore persistence.
+- Latest reading updates.
+- Historical data storage.
+- Device online/offline detection.
+- Secure error handling.
+
+Never trust a device merely because it sends a valid JSON payload.
+
+Design the API so that device credentials can be revoked individually.
+
+7. TELEGRAM INTEGRATION — FUTURE PHASE
+
+Telegram Integration — Website-First Registration
+
+Telegram must NOT be used for website account registration.
+
+All users must register through the AquaPulse website using:
+
+- Full name
+- Email address
+- Phone number
+- Password
+- Optional organisation/location
+
+New registrations receive "pending" status. An administrator must approve the account before protected access is granted.
+
+Telegram Account Linking
+
+After successful website registration and account approval, users can connect Telegram from their AquaPulse profile.
+
+Implement the following flow:
+
+1. An authenticated, approved user clicks Connect Telegram on the website.
+2. The backend generates a cryptographically secure, random, single-use linking token.
+3. Store only the token hash in Firestore, associated with the user's UID and expiry timestamp.
+4. Generate a Telegram deep link:
+   "https://t.me/AquaPulse_alertsbot?start=TOKEN"
+5. The user opens the link and presses Start in the Telegram bot.
+6. Telegram sends the "/start TOKEN" update to the backend.
+7. The backend validates the webhook secret, token hash, expiry, unused status and account status.
+8. Atomically consume the token and associate the Telegram chat ID with the correct website account.
+9. Update the website profile to show Telegram as connected.
+10. Notify the user that Telegram linking was successful.
+
+Telegram Security
+
+- Tokens must expire after 5–10 minutes.
+- Tokens must be single-use and cryptographically random.
+- Never include passwords, email addresses, Firebase UIDs or personal information in deep links.
+- Never permit Telegram-only account creation.
+- Never permit pending, rejected, disabled or revoked accounts to link Telegram.
+- Prevent unauthorized replacement of an existing Telegram connection.
+- Provide a secure disconnect and reconnect feature.
+- Never expose the Telegram bot token in frontend code.
+- Validate Telegram webhook requests and handle duplicate updates safely.
+
+Alert Delivery
+
+After linking, Telegram becomes a notification channel for the existing website account.
+
+Send alerts according to:
+
+- The user's assigned monitoring stations.
+- Enabled notification preferences.
+- Sensor threshold violations.
+- Critical water-quality conditions.
+- Device offline or stale-data conditions.
+- Recovery notifications when conditions return to normal.
+
+Authorities can receive alerts for stations they are authorized to monitor. Consumers can receive alerts only for stations assigned to them. Administrators can configure global alert rules.
+
+Telegram must never determine account permissions. Firebase/backend authorization remains the source of truth.
+
+Do not implement Telegram self-registration or authority registration through Telegram.
+
+8. DESIGN AND USER EXPERIENCE
+
+I want a premium, modern environmental technology interface.
+
+Visual direction:
+
+- Deep navy backgrounds.
+- Cyan and teal accents.
+- Subtle glassmorphism.
+- Clean typography.
+- Professional cards.
+- Clear information hierarchy.
+- Smooth but restrained animations.
+- Consistent spacing.
+- Beautiful charts.
+- Modern map presentation.
+- Responsive layouts.
+
+Avoid:
+
+- Generic dashboard templates.
+- Excessive gradients.
+- Overuse of glassmorphism.
+- Oversized cards.
+- Unnecessary animations.
+- Cluttered navigation.
+- Fake statistics presented as real data.
+
+The design should feel like a professional SaaS product.
+
+Create a consistent design system:
+
+- Color palette.
+- Typography.
+- Spacing.
+- Border radius.
+- Shadows.
+- Button styles.
+- Form styles.
+- Status indicators.
+- Chart styles.
+
+9. DATABASE ARCHITECTURE
+
+Design Firestore collections carefully before implementation.
+
+Suggested collections:
+
+users
+devices
+sensorReadings
+consumerRegistrationRequests
+authorityInvitations
+alerts
+platformSettings
+auditLogs
+
+Define:
+
+- Document structures.
+- Required fields.
+- Relationships.
+- Access permissions.
+- Index requirements.
+- Retention strategy.
+
+Use Firestore Security Rules for client access restrictions.
+
+Remember:
+Firebase Admin SDK bypasses Firestore Security Rules. Therefore, every backend operation must perform its own authorization checks.
+
+Do not rely only on hiding buttons in the frontend for security.
+
+10. SECURITY REQUIREMENTS
+
+Security is mandatory.
+
+Implement:
+
+- Secure Firebase Authentication.
+- Server-side role verification.
+- Account-status verification.
+- Firestore Security Rules.
+- Protected API endpoints.
+- Device authentication.
+- Input validation.
+- Rate limiting.
+- Secret management.
+- Sanitized logs.
+- Audit logging.
+- Duplicate request protection.
+- Proper CORS configuration.
+- Production fail-closed behavior.
+
+Never:
+
+- Put service account credentials in frontend code.
+- Put private secrets in Vite variables.
+- Commit ".env.local".
+- Hardcode bot tokens.
+- Allow public admin registration.
+- Allow public authority registration.
+- Give consumers access to unassigned devices.
+- Use synthetic mock data in production.
+- Treat successful frontend builds as proof of backend integration.
+
+11. DEVELOPMENT APPROACH
+
+Build this project in phases.
+
+Do not attempt to implement everything in one massive code-generation operation.
+
+Phase 0 — Project inspection and architecture
+
+- Inspect the current repository.
+- Identify reusable assets and code.
+- Check package dependencies.
+- Identify broken or obsolete files.
+- Propose a clean folder structure.
+- Define architecture and data flow.
+- Identify risks and missing requirements.
+
+Do not delete existing work without my approval.
+
+Phase 1 — Frontend foundation
+
+- Initialize or clean up React + Vite.
+- Set up Tailwind.
+- Establish design system.
+- Build responsive landing page.
+- Build navigation.
+- Build authentication UI.
+- Build dashboard layouts using clearly marked demo data.
+
+Phase 2 — Firebase integration
+
+- Configure Firebase Authentication.
+- Connect Firestore.
+- Implement role-based access.
+- Add account-status checks.
+- Create security rules.
+- Test access restrictions.
+
+Phase 3 — Admin and user management
+
+- Administrator dashboard.
+- Station management.
+- Map-based location selection.
+- Authority account creation.
+- Consumer approval.
+- Device assignment.
+- Audit logs.
+
+Phase 4 — Monitoring and visualization
+
+- Live dashboard.
+- Historical charts.
+- Interactive map.
+- Parameter filters.
+- WQI service.
+- Alerts and stale-device detection.
+
+Phase 5 — IoT backend
+
+- Node.js backend.
+- Telemetry API.
+- Device authentication.
+- Validation.
+- Firestore persistence.
+- End-to-end device testing.
+
+Phase 6 — Telegram integration
+
+- Telegram bot.
+- Consumer registration.
+- Admin notifications.
+- Approval workflow.
+- Public HTTPS webhook.
+- Real Telegram integration tests.
+
+Phase 7 — Testing and deployment
+
+- Unit tests.
+- Integration tests.
+- Security tests.
+- Responsive testing.
+- Production build.
+- Deployment.
+- Environment configuration.
+- Documentation.
+
+12. RULES FOR THE AI CODING AGENT
+
+Follow these instructions strictly:
+
+1. First inspect the complete existing project structure.
+2. Do not assume files, functions, or APIs exist without checking.
+3. Do not overwrite working files without explaining why.
+4. Before each phase, provide a short implementation plan.
+5. Implement one phase at a time.
+6. After implementation, run the relevant tests.
+7. Fix errors before declaring a phase complete.
+8. Report the exact files created or modified.
+9. Clearly distinguish implemented features from simulated features.
+10. Never claim a real integration test passed unless it was actually performed.
+11. Never expose credentials or print environment variable values.
+12. Do not invent Firebase project configuration.
+13. Do not use insecure shortcuts to make authentication work.
+14. Ask me before destructive changes.
+15. Prefer simple, maintainable architecture over unnecessary complexity.
+
+If you encounter an error:
+
+- Identify the exact cause.
+- Inspect the relevant source.
+- Explain the problem.
+- Propose the smallest safe fix.
+- Verify the fix.
+
+13. FIRST TASK — DO NOT START CODING IMMEDIATELY
+
+Start by doing the following:
+
+1. Understand the complete AquaPulse requirements.
+2. Inspect the existing repository if one is available.
+3. Identify whether this should be a clean rebuild or selective reuse.
+4. Propose the final architecture.
+5. Propose the folder structure.
+6. Explain the authentication and authorization flow.
+7. Explain the Firestore schema.
+8. Identify security risks.
+9. Provide a phased implementation roadmap.
+10. Identify anything that needs my confirmation.
+
+Do not modify files until I approve the architecture and first implementation phase.
+
+My objective is to build a reliable, secure, visually impressive, production-oriented AquaPulse platform—not merely a website that looks good in a screenshot.

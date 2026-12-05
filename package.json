@@ -1,0 +1,15 @@
+{
+  "name": "aquapulse-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AquaPulse - Real-time IoT Water Quality Monitoring Platform",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "firebase-admin": "^12.0.0",
+    "helmet": "^7.1.0",
+    "zod": "^3.22.4"
+  }
+}
